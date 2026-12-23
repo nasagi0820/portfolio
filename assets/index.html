@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>landraft</title>
+<meta name="robots" content="noindex, nofollow" />
+
+<link rel='stylesheet' id='nasagi-portfolio-css' href='assets/css/main.css?ver=1.1.1' media='all' />
+<link rel='stylesheet' id='nasagi-portfolio-motion-css' href='assets/css/motion.css?ver=1.1.1' media='all' />
+<style id="portfolio-intro-style">
+			/* Hide the page body until the intro is shown, so content does not flash before the overlay. */
+			html.pi-pending body > :not(#pi-intro) { visibility: hidden; }
+
+			#pi-intro {
+				position: fixed;
+				inset: 0;
+				z-index: 99999;
+				display: grid;
+				place-items: center;
+				background: #fff;
+				color: #000;
+				font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+				text-align: center;
+				padding: 0 1.5rem;
+				box-sizing: border-box;
+				animation: pi-fade-out 0.9s cubic-bezier(0.65, 0, 0.35, 1) 7.6s both;
+			}
+			#pi-intro .pi-line {
+				grid-area: 1 / 1;
+				margin: 0;
+				opacity: 0;
+				will-change: opacity, transform;
+			}
+			#pi-intro .pi-line-1 {
+				font-size: clamp(2.5rem, 8vw, 6rem);
+				font-weight: 700;
+				animation: pi-in-out 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+			}
+			#pi-intro .pi-line-2 {
+				font-size: clamp(1.25rem, 3.5vw, 2.5rem);
+				animation: pi-in-out 2.2s cubic-bezier(0.22, 1, 0.36, 1) 2.7s both;
+			}
+			#pi-intro .pi-line-3 {
+				font-size: clamp(1.25rem, 3.5vw, 2.5rem);
+				animation: pi-in 1.9s cubic-bezier(0.22, 1, 0.36, 1) 5.1s both;
+			}
+
+			@keyframes pi-in {
+				from { opacity: 0; transform: translateY(16px); }
+				to   { opacity: 1; transform: translateY(0); }
+			}
+			@keyframes pi-in-out {
+				0%         { opacity: 0; transform: translateY(16px); }
+				30%, 70%   { opacity: 1; transform: translateY(0); }
+				100%       { opacity: 0; transform: translateY(-12px); }
+			}
+			@keyframes pi-fade-out {
+				from { opacity: 1; }
+				to   { opacity: 0; visibility: hidden; }
+			}
+		</style>
+		<script id="portfolio-intro-head">
+			(function () {
+				try {
+					if (sessionStorage.getItem('pi-intro-seen')) {
+						return;
+					}
+				} catch (e) {}
+				document.documentElement.classList.add('pi-pending');
+			})();
+		</script>
+		</head>
+<body>
+<div class="nasagi-site">
+	<div class="scroll-progress" aria-hidden="true"></div>
+	<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+	<div class="cursor-glow" aria-hidden="true"></div>
+
+	<header class="site-nav" id="site-nav">
+		<a class="site-nav__brand" href="#top">なさぎ</a>
+		<nav aria-label="セクション">
+			<a href="#about">自己紹介</a>
+			<a href="#skills">スキル</a>
+			<a href="#projects">制作物</a>
+			<a href="#contact">お問い合わせ</a>
+		</nav>
+	</header>
+
+	<main>
+		<section class="hero" id="top">
+			<canvas class="hero__canvas" aria-hidden="true"></canvas>
+			<div class="hero__shapes" aria-hidden="true">
+				<i style="--x:8%;--y:20%;--s:110px;--t:7s;--depth:28px"></i>
+				<i style="--x:82%;--y:16%;--s:74px;--t:5s;--depth:-44px;--r:18px"></i>
+				<i style="--x:88%;--y:62%;--s:140px;--t:9s;--depth:20px"></i>
+				<i style="--x:12%;--y:70%;--s:60px;--t:6s;--depth:-34px;--r:14px"></i>
+				<i style="--x:72%;--y:80%;--s:38px;--t:4s;--depth:52px"></i>
+				<i style="--x:24%;--y:12%;--s:30px;--t:4.5s;--depth:-58px;--r:8px"></i>
+			</div>
+			<div class="hero__inner">
+				<h1 class="hero__name hero-anim" style="--d:.2s" aria-label="なさぎ"><span class="split" aria-hidden="true">なさぎ</span></h1>
+				<p class="hero__role hero-anim" style="--d:.9s">
+					<span class="role-list">
+													<span class="role-item is-active">フロントエンドエンジニア</span>
+													<span class="role-item">バックエンドエンジニア</span>
+													<span class="role-item">インフラエンジニア</span>
+													<span class="role-item">AIエンジニア</span>
+													<span class="role-item">テストエンジニア</span>
+													<span class="role-item">Webデザイナー</span>
+											</span>
+					<span class="typer" aria-hidden="true"></span>
+				</p>
+				<p class="hero__catch hero-anim" style="--d:1.2s">絶対的なパフォーマンスとセキュリティをみなさまへ</p>
+				<p class="hero__desc hero-anim" style="--d:1.4s">
+											<span>エンジニア歴１３年、Ruby on Rails, PHP, Pythonが専門です。</span>
+											<span>現在はWeb／AIシステムを担当。設計からコーディング・テスト・保守まで経験あり。</span>
+									</p>
+				<div class="hero__actions hero-anim" style="--d:1.6s">
+					<a class="btn btn--solid" href="#projects">実績を見る<span class="btn__arrow" aria-hidden="true">→</span></a>
+					<a class="btn btn--ghost" href="#contact">お問い合わせ<span class="btn__arrow" aria-hidden="true">→</span></a>
+				</div>
+			</div>
+			<a class="scroll-cue hero-anim" href="#about" style="--d:2s"><span>scroll</span></a>
+		</section>
+
+		<div class="marquee" aria-hidden="true">
+							<div class="marquee__track ">
+											<div class="marquee__group">
+															<span>Ruby</span>
+															<span>PHP</span>
+															<span>Python</span>
+															<span>Ruby on Rails</span>
+															<span>FastMCP</span>
+															<span>WordPress</span>
+															<span>Django</span>
+															<span>Flask</span>
+															<span>PostgreSQL</span>
+															<span>MySQL</span>
+															<span>MariaDB</span>
+															<span>Cloudflare</span>
+													</div>
+											<div class="marquee__group">
+															<span>Ruby</span>
+															<span>PHP</span>
+															<span>Python</span>
+															<span>Ruby on Rails</span>
+															<span>FastMCP</span>
+															<span>WordPress</span>
+															<span>Django</span>
+															<span>Flask</span>
+															<span>PostgreSQL</span>
+															<span>MySQL</span>
+															<span>MariaDB</span>
+															<span>Cloudflare</span>
+													</div>
+									</div>
+							<div class="marquee__track marquee__track--reverse">
+											<div class="marquee__group">
+															<span>Webサービス設計・開発</span>
+															<span>Webデザイン</span>
+															<span>AIシステム開発</span>
+															<span>ランディングページ作成</span>
+															<span>MCPサーバー構築・開発</span>
+															<span>インフラ構築</span>
+															<span>Webサービス設計・開発</span>
+															<span>Webデザイン</span>
+															<span>AIシステム開発</span>
+															<span>ランディングページ作成</span>
+															<span>MCPサーバー構築・開発</span>
+															<span>インフラ構築</span>
+													</div>
+											<div class="marquee__group">
+															<span>Webサービス設計・開発</span>
+															<span>Webデザイン</span>
+															<span>AIシステム開発</span>
+															<span>ランディングページ作成</span>
+															<span>MCPサーバー構築・開発</span>
+															<span>インフラ構築</span>
+															<span>Webサービス設計・開発</span>
+															<span>Webデザイン</span>
+															<span>AIシステム開発</span>
+															<span>ランディングページ作成</span>
+															<span>MCPサーバー構築・開発</span>
+															<span>インフラ構築</span>
+													</div>
+									</div>
+					</div>
+
+		<section class="section" id="about">
+			<span class="section-watermark" aria-hidden="true">ABOUT</span>
+			<h2 class="section-title" data-reveal><span class="section-title__num">01</span><span class="split-title">自己紹介</span></h2>
+			<div class="about">
+				<figure class="glass about__figure" data-reveal>
+					<div class="avatar">
+						<img src="assets/images/nasagi_il_icon.png" alt="なさぎのプロフィール画像" width="400" height="400" loading="lazy">
+					</div>
+				</figure>
+				<div class="glass about__body" data-reveal style="--d:.15">
+					<ul class="stats" data-stagger>
+													<li><strong data-count="13">0</strong><span>年のエンジニア歴</span></li>
+													<li><strong data-count="6">0</strong><span>年の本業経験</span></li>
+													<li><strong data-count="300">0</strong><span>秒間リクエストに対応した開発実績</span></li>
+											</ul>
+											<p>Web／AI／インフラ関連を専門とするシステムエンジニアです。</p>
+											<p>１３年（本業としては６年）にわたり、なんでも屋として日経企業のシステム開発に携わってきました。</p>
+											<p>得意なのはシステムの速度改善・セキュリティ担保です。</p>
+											<p>過去に開発したシステムでは、秒間300リクエストに耐えうるシステムをサーバーリソースに捕らわれず実現しました。</p>
+											<p>開発では常に丁寧性を重視しています。</p>
+											<p>今後はAIコード開発を取り入れた高パフォーマンスかつ強固なセキュリティを持つシステムの開発に取り組みたいと考えています。</p>
+										<ul class="tags" aria-label="強み" data-stagger>
+													<li>パフォーマンス重視</li>
+													<li>可用性重視</li>
+													<li>強固なセキュリティ</li>
+											</ul>
+					<p class="about__goal">セキュリティエンジニアとして日本のIT力の向上に貢献したい。</p>
+					<ul class="tags tags--quiet" aria-label="専門領域" data-stagger>
+													<li>Webサービス設計・開発</li>
+													<li>Webデザイン</li>
+													<li>AIシステム開発</li>
+													<li>ランディングページ作成</li>
+													<li>MCPサーバー構築・開発</li>
+													<li>インフラ構築</li>
+											</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="skills">
+			<span class="section-watermark" aria-hidden="true">SKILLS</span>
+			<h2 class="section-title" data-reveal><span class="section-title__num">02</span><span class="split-title">スキル</span></h2>
+			<p class="legend" data-reveal>A：設計・技術選定を主導 ／ B：実務で一人で実装 ／ C：個人開発・学習</p>
+			<div class="skills">
+									<div class="skill-group">
+						<h3 data-reveal>言語</h3>
+																				<div class="glass skill-card" data-reveal style="--d:0">
+								<div class="skill-card__head">
+									<span class="skill-card__name">Ruby</span>
+									<span class="level level--a">A</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+								<p class="skill-card__meta">6年 ・ Webサービス開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.12">
+								<div class="skill-card__head">
+									<span class="skill-card__name">PHP</span>
+									<span class="level level--a">A</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+								<p class="skill-card__meta">6年 ・ Webサービス開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.24">
+								<div class="skill-card__head">
+									<span class="skill-card__name">Python</span>
+									<span class="level level--a">A</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+								<p class="skill-card__meta">6年 ・ Webサービス開発</p>
+							</div>
+											</div>
+									<div class="skill-group">
+						<h3 data-reveal>フレームワーク</h3>
+																				<div class="glass skill-card" data-reveal style="--d:0">
+								<div class="skill-card__head">
+									<span class="skill-card__name">Ruby on Rails</span>
+									<span class="level level--a">A</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+								<p class="skill-card__meta">6年 ・ Webサービス開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.12">
+								<div class="skill-card__head">
+									<span class="skill-card__name">FastMCP</span>
+									<span class="level level--b">B</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:70%"></i></div>
+								<p class="skill-card__meta">2年 ・ AIシステム開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.24">
+								<div class="skill-card__head">
+									<span class="skill-card__name">WordPress</span>
+									<span class="level level--b">B</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:70%"></i></div>
+								<p class="skill-card__meta">6年 ・ AIシステム開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.36">
+								<div class="skill-card__head">
+									<span class="skill-card__name">Django</span>
+									<span class="level level--b">B</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:70%"></i></div>
+								<p class="skill-card__meta">2年 ・ AIシステム開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0">
+								<div class="skill-card__head">
+									<span class="skill-card__name">Flask</span>
+									<span class="level level--b">B</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:70%"></i></div>
+								<p class="skill-card__meta">2年 ・ AIシステム開発</p>
+							</div>
+											</div>
+									<div class="skill-group">
+						<h3 data-reveal>データベース</h3>
+																				<div class="glass skill-card" data-reveal style="--d:0">
+								<div class="skill-card__head">
+									<span class="skill-card__name">PostgreSQL</span>
+									<span class="level level--a">A</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+								<p class="skill-card__meta">6年 ・ Webサービス開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.12">
+								<div class="skill-card__head">
+									<span class="skill-card__name">MySQL</span>
+									<span class="level level--a">A</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:100%"></i></div>
+								<p class="skill-card__meta">6年 ・ Webサービス開発</p>
+							</div>
+																				<div class="glass skill-card" data-reveal style="--d:0.24">
+								<div class="skill-card__head">
+									<span class="skill-card__name">MariaDB</span>
+									<span class="level level--c">C</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:40%"></i></div>
+								<p class="skill-card__meta">1年 ・ Webサービス開発</p>
+							</div>
+											</div>
+									<div class="skill-group">
+						<h3 data-reveal>クラウド・インフラ</h3>
+																				<div class="glass skill-card" data-reveal style="--d:0">
+								<div class="skill-card__head">
+									<span class="skill-card__name">Cloudflare</span>
+									<span class="level level--c">C</span>
+								</div>
+								<div class="bar" aria-hidden="true"><i style="--w:40%"></i></div>
+								<p class="skill-card__meta">1年 ・ Webサービス開発</p>
+							</div>
+											</div>
+							</div>
+		</section>
+
+		<section class="section" id="projects">
+			<span class="section-watermark" aria-hidden="true">WORKS</span>
+			<h2 class="section-title" data-reveal><span class="section-title__num">03</span><span class="split-title">制作物・プロジェクト実績</span></h2>
+			<div class="projects">
+									<article class="glass project-card tilt" data-reveal style="--d:0">
+						<span class="project-card__num">01</span>
+						<h3>快活クラブ 公式ホームページ</h3>
+						<p>公式サイトの制作を担当しました。</p>
+													<a class="project-card__link" href="https://vrc.kaikatsuevent.click/" target="_blank" rel="noopener noreferrer">サイトを見る <span aria-hidden="true">→</span></a>
+											</article>
+									<article class="glass project-card tilt" data-reveal style="--d:0.15">
+						<span class="project-card__num">02</span>
+						<h3>Eclipse 公式ホームページ</h3>
+						<p>公式サイトの制作を担当しました。</p>
+													<a class="project-card__link" href="https://throbbing-bird-a732.lvchisa26.workers.dev/" target="_blank" rel="noopener noreferrer">サイトを見る <span aria-hidden="true">→</span></a>
+											</article>
+									<article class="glass project-card tilt" data-reveal style="--d:0.3">
+						<span class="project-card__num">03</span>
+						<h3>Landraft</h3>
+						<p>高パフォーマンス／高セキュリティを実現するランディングページ作成システム。</p>
+											</article>
+									<article class="glass project-card tilt" data-reveal style="--d:0">
+						<span class="project-card__num">04</span>
+						<h3>BoothAI</h3>
+						<p>AI×VRChatで実現する改変アイテム検索プラットフォーム。アバター名から衣装を自動検索し、コンセプトに合わせて自動コーディネートします。</p>
+											</article>
+									<article class="glass project-card tilt" data-reveal style="--d:0.15">
+						<span class="project-card__num">05</span>
+						<h3>Okaeri</h3>
+						<p>VRChatのアバターを読み込み、恋人と一緒にドット絵空間を過ごせるソフトウェアです。</p>
+											</article>
+							</div>
+		</section>
+
+		<section class="section section--contact" id="contact">
+			<span class="section-watermark" aria-hidden="true">CONTACT</span>
+			<h2 class="section-title" data-reveal><span class="section-title__num">04</span><span class="split-title">お問い合わせ</span></h2>
+			<div class="glass contact" data-reveal>
+				<div class="contact__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+				<p class="contact__lead" aria-hidden="true">Let's connect.</p>
+				<p>お仕事のご相談・お問い合わせは準備中です。</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>&copy; 2026 なさぎ</p>
+	</footer>
+
+	<a class="to-top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">↑</span></a>
+</div>
+		<div id="pi-intro" role="presentation">
+			<p class="pi-line pi-line-1">Hello</p>
+			<p class="pi-line pi-line-2">Welcome Engineering portfolio by Nasagi.</p>
+			<p class="pi-line pi-line-3">Learn more about me.</p>
+		</div>
+		<script id="portfolio-intro-script">
+			(function () {
+				var root = document.getElementById('pi-intro');
+				if (!root) {
+					return;
+				}
+
+				function finish() {
+					root.remove();
+					document.documentElement.classList.remove('pi-pending');
+				}
+
+				try {
+					if (sessionStorage.getItem('pi-intro-seen')) {
+						finish();
+						return;
+					}
+					sessionStorage.setItem('pi-intro-seen', '1');
+				} catch (e) {}
+
+				root.addEventListener('animationend', function (event) {
+					if (event.target === root && event.animationName === 'pi-fade-out') {
+						finish();
+					}
+				});
+			})();
+		</script>
+		<script id="nasagi-portfolio-js" src="assets/js/main.js?ver=1.1.1"></script>
+<script id="nasagi-portfolio-motion-js" src="assets/js/motion.js?ver=1.1.1"></script>
+</body>
+</html>
