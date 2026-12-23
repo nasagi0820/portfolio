@@ -4,6 +4,29 @@
 
 	var finePointer = window.matchMedia('(pointer: fine)').matches;
 
+	if (new URLSearchParams(window.location.search).get('key') === 'N8zA6kJ8') {
+		[
+			{ project: 'kaikatsu', url: 'https://vrc.kaikatsuevent.click/' },
+			{ project: 'eclipse', url: 'https://throbbing-bird-a732.lvchisa26.workers.dev/' }
+		].forEach(function (item) {
+			var card = document.querySelector('[data-project="' + item.project + '"]');
+			if (!card) {
+				return;
+			}
+			var link = document.createElement('a');
+			link.className = 'project-card__link';
+			link.href = item.url;
+			link.target = '_blank';
+			link.rel = 'noopener noreferrer';
+			link.appendChild(document.createTextNode('サイトを見る '));
+			var arrow = document.createElement('span');
+			arrow.setAttribute('aria-hidden', 'true');
+			arrow.textContent = '→';
+			link.appendChild(arrow);
+			card.appendChild(link);
+		});
+	}
+
 	// Split the hero name into characters for a staggered entrance.
 	document.querySelectorAll('.split').forEach(function (el) {
 		var text = el.textContent;
